@@ -61,10 +61,13 @@ crrptoffcxtrctr_2.0.0_amd64.deb       # Debian / Ubuntu / ChromeOS Crostini
 
 ### Android
 
-Download `app-debug.apk` from the release, enable *Install unknown apps*
-for your file manager, and tap to install. The build is unsigned (debug),
-so it's intended for developer use; sign and ship a release variant from
-the `mobile/android/` project for distribution.
+Download the `.apk` from the release, enable *Install unknown apps* for
+your file manager, and tap to install. The release workflow publishes
+`app-release.apk`, a release build signed with the keystore held in the
+`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`
+and `ANDROID_KEY_PASSWORD` repository secrets. Without those secrets it
+publishes `app-debug.apk` instead, signed with a throwaway debug key that
+changes on every build, so it cannot update an earlier install.
 
 ### iOS
 
